@@ -105,3 +105,6 @@ vision-service/
 
 # Monitor state files
 scripts/data/kohler-monitor-state.json
+
+# Hermes-managed runtime tools (downloaded automatically)
+tools/
