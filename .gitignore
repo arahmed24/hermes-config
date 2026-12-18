@@ -99,3 +99,6 @@ verification_evidence.db
 web-ui-build-stamp.json
 webhook_subscriptions.json
 whatsapp/
+
+# Vision service (separate repository)
+vision-service/
