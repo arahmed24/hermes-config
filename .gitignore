@@ -102,3 +102,6 @@ whatsapp/
 
 # Vision service (separate repository)
 vision-service/
+
+# Monitor state files
+scripts/data/kohler-monitor-state.json
