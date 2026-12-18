@@ -82,7 +82,6 @@ platforms/
 plugin-data/
 plugin-update-checks/
 processes.json
-profiles/
 projects.db*
 provider_models_cache.json
 shared-state.db*
@@ -109,7 +108,7 @@ scripts/data/kohler-monitor-state.json
 # Hermes-managed runtime tools (downloaded automatically)
 tools/
 
-# Profiles - sensitive data
+# Profiles - sensitive data (profiles/ itself is now tracked)
 profiles/*/sessions/
 profiles/*/logs/
 profiles/*/cache/
