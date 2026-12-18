@@ -1,0 +1,40 @@
+# Secrets
+.env
+.env.*
+secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Sensitive data
+sessions/
+logs/
+cache/
+telemetry/
+audio_cache/
+image_cache/
+bootstrap-cache/
+
+# Runtime data
+runtime/
+state/
+*.lock
+*.pid
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Large files
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# System files
+.DS_Store
+Thumbs.db
