@@ -86,3 +86,16 @@ profiles/
 projects.db*
 provider_models_cache.json
 shared-state.db*
+
+# Additional runtime data
+shared/
+source-checks/
+spawn-ledger.json
+state.db*
+telegram_update_receipts_*.json
+terminal-sessions/
+tui-theme-boot.json
+verification_evidence.db
+web-ui-build-stamp.json
+webhook_subscriptions.json
+whatsapp/
