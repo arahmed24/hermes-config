@@ -1,0 +1,64 @@
+model:
+  default: qwen4-35b-a3b:latest
+  provider: custom
+  base_url: http://10.0.10.193:11435/v1
+  api_mode: chat_completions
+_config_version: 59
+custom_providers:
+  - name: Metis:8001
+    base_url: http://metis:8001/v1
+    api_mode: chat_completions
+    model: qwen38
+    models:
+      qwen38: {}
+    models_discovered: true
+  - name: m2
+    base_url: http://10.0.10.193:11435/v1
+    api_mode: chat_completions
+    model: laguna-xs-2.1:latest
+    models:
+      laguna-xs-2.1:latest: {}
+      north-mini-code-1.0:latest: {}
+      qwen3.8:27b: {}
+    models_discovered: true
+telegram:
+  enabled: true
+  extra:
+    rich_messages: true
+  require_mention: true
+  mention_patterns:
+    - '@GilDaianeBot'
+    - (?i)\bGil\b
+onboarding:
+  seen:
+    profile_build_offered: true
+command_allowlist:
+  - script execution via heredoc
+
+# Webhook platform: serves the profile's webhook routes (used by the IMAP-IDLE
+# inbox watcher -> agent wakeup chain). Keep enabled.
+platforms:
+  webhook:
+    enabled: true
+    extra:
+      port: 8645
+      secret: ""
+plugins:
+  enabled:
+    - google
+    - hermes-mobile-app-connector
+    - qqbot
+    - weixin
+  disabled: []
+_default_plugins_installed:
+  - google
+  - hermes-mobile-app-connector
+  - qqbot
+  - weixin
+voice:
+  voice_chat_mode: chained
+fallback_providers:
+  - provider: openrouter
+    model: meta/muse-ember-1.1:free
+  - provider: openrouter
+    model: deepseek/deepseek-v4.1-flash:floor

@@ -1,0 +1,9 @@
+{
+  "last_report_path": "/Users/openclaw/.hermes/profiles/sema/logs/curator/20261212-023730",
+  "last_run_at": "2026-12-12T02:37:30.227885+00:00",
+  "last_run_duration_seconds": 0.247931,
+  "last_run_summary": "auto: 2 archived; llm: skipped (consolidation off)",
+  "last_run_summary_shown_at": null,
+  "paused": false,
+  "run_count": 14
+}

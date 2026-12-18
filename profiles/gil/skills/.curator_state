@@ -1,0 +1,9 @@
+{
+  "last_report_path": "/Users/openclaw/.hermes/profiles/gil/logs/curator/20261215-041338",
+  "last_run_at": "2026-12-15T04:13:38.894191+00:00",
+  "last_run_duration_seconds": 0.078214,
+  "last_run_summary": "auto: 1 marked stale; llm: skipped (consolidation off)",
+  "last_run_summary_shown_at": null,
+  "paused": false,
+  "run_count": 7
+}
