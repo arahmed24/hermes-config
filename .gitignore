@@ -38,3 +38,22 @@ state/
 # System files
 .DS_Store
 Thumbs.db
+
+# Additional exclusions
+.auto_prune_*
+.curator_backups/
+.disk_reserve
+.hermes_history
+.hermes-update-*
+.install_id.lock
+.no-bundled-skills
+.npm_lock_hash_*
+.skills_prompt_snapshot.json
+.webhook_subscriptions.lock
+auth.json
+backups/
+bin/
+catch-report.*
+channel_directory.json
+cloud_install_accounts.json
+config.yaml.bak-*
