@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Watcher: Sonoff SNWF-06P24 (Matter-over-Wi-Fi, 24 GHz radar presence sensor).
+
+The FCC filing hit in early Sept 2026; product not yet listed anywhere.
+Watch sonoff.tech search + new-products collection for the first listing.
+Output is a pure function of categorical tokens (per availability-watchers skill):
+results-count band + sorted product-handle list. Never exact prices, never timestamps.
+
+Fires only when the digest changes (hash-suppressed at the cron layer).
+"""
+import hashlib
+import json
+import re
+import subprocess
+import sys
+
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"
+TARGET = "SNWF-06P24"
+
+SOURCES = {
+    "sonoff_search": f"https://sonoff.tech/search?q={TARGET}",
+    "sonoff_new": "https://sonoff.tech/collections/new-collection",
+}
+
+
+def fetch(url: str) -> str:
+    try:
+        r = subprocess.run(
+            ["curl", "-sL", "--max-time", "30", "-A", UA, url],
+            capture_output=True, text=True, timeout=45,
+        )
+        return r.stdout or ""
+    except Exception:
+        return ""
+
+
+def signals_from_html(text: str) -> dict:
+    sig = {"results_found": 0, "handles": []}
+    if not text:
+        return sig
+    m = re.search(r'<title>Search:\s*(\d+)\s+results? found', text, re.I)
+    if m:
+        sig["results_found"] = int(m.group(1))
+    handles = sorted(set(
+        h for h in re.findall(r"/products/([a-z0-9-]+)", text, re.I)
+        if TARGET.lower().replace("-", "") in h.replace("-", "").replace("sonoff", "")
+    ))
+    sig["handles"] = handles
+    return sig
+
+
+def band(n: int) -> str:
+    # Low-end counts are fuzzy-search noise: sonoff.tech's search matches the
+    # sibling SNZB-06P24 (Zigbee) on the shared "06P24" token, so the raw count
+    # flaps 1<->2<->3 with no change to the watched product. Collapse 1-9 to a
+    # single token so that flap cannot flip the digest. The real signal (which
+    # SNWF handles appear) lives in the stable handle lists; a true 0<->listed
+    # transition is still distinguished ("0" vs "1+").
+    if n <= 0:
+        return "0"
+    return "1+" if n < 10 else "10+"
+
+
+def main() -> None:
+    results = {}
+    fetch_errors = 0
+    for name, url in SOURCES.items():
+        t = fetch(url)
+        if not t or len(t) < 1000:
+            fetch_errors += 1
+            results[name] = {"status": "fetch_failed"}
+            continue
+        s = signals_from_html(t)
+        # for the new-collection page, no <title> count; use handle presence only
+        if "new-collection" in url:
+            s = {"results_found": -1, "handles": s["handles"]}
+        results[name] = s
+
+    # Categorical, byte-stable output. Fetch-failed branches must not KeyError:
+    # if the search fetch failed there is no "results_found" key at all.
+    search_ok = results["sonoff_search"].get("status") != "fetch_failed"
+    new_ok = results["sonoff_new"].get("status") != "fetch_failed"
+    out = {
+        "search_count_band": band(results["sonoff_search"]["results_found"])
+        if search_ok and results["sonoff_search"].get("results_found", 0) >= 0
+        else "n/a",
+        "new_collection_match": results["sonoff_new"]["handles"] if new_ok else [],
+        "search_handles": results["sonoff_search"]["handles"] if search_ok else [],
+    }
+    payload = json.dumps(out, sort_keys=True)
+    digest = hashlib.sha1(payload.encode()).hexdigest()[:12]
+    print(f"digest={digest}")
+    print(f"fetch_errors={fetch_errors}")
+    print(payload)
+
+
+if __name__ == "__main__":
+    main()

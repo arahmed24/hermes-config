@@ -1,0 +1,48 @@
+{
+ "prev": {
+  "refurb": [
+   "(no-refurb-units)"
+  ],
+  "slickdeals": [
+   "Apple 2022 Mac Studio with Apple M1 Max Chip 10-Core CPU (32GB RAM,512GB SSD) (Renewed) $699",
+   "Apple Mac Studio (M5 Max 18-Core CPU 64GB Memory 2TB Solid State Drive 40-Core GPU) $3999",
+   "Apple Mac Studio (M5 Max),  64GB RAM, 1TB SSD $3499",
+   "Apple Mac Studio (M5 Max: 18-Core CPU, 40-Core GPU, 16-Core Neural Engine), 64GB Unified RAM, 1TB SSD $3699",
+   "Apple Mac Studio Desktop (2026): M5 Max, 36GB RAM, 512GB SSD",
+   "Apple Mac Studio Desktop: M4 Max Chip, 36GB RAM, 512GB SSD",
+   "Costco: Apple Mac Studio m2 max $1299, m2 ultra $2499, m4 max $1949, m3 ultra $3799",
+   "Renewed: Apple Mac Studio (2023): M2 Max 12-Core / 30-Core, 32GB Memory, 512GB SSD",
+   "Select Stores: Apple Mac Studio Desktop (2026): M5 Max, 36GB RAM, 512GB SSD",
+   "Select Stores: Apple Mac Studio Desktop (2026): M5 Max, 48GB RAM, 1TB SSD $2799.99"
+  ],
+  "apple_store": [
+   "m5max-18-32 $2499",
+   "m5max-18-40 $3099",
+   "m5ultra-30-64 $5499",
+   "m5ultra-36-80 $6799"
+  ]
+ },
+ "latest": {
+  "refurb": [
+   "(no-refurb-units)"
+  ],
+  "slickdeals": [
+   "Apple 2022 Mac Studio with Apple M1 Max Chip 10-Core CPU (32GB RAM,512GB SSD) (Renewed) $699",
+   "Apple M5 Max 18-Core CPU; 64GB Unified Memory; 2TB Solid State Drive; 40-Core GPU Apple Mac Studio - $3799 @ Micro Center $3799.99",
+   "Apple Mac Studio (M5 Max 18-Core CPU 64GB Memory 2TB Solid State Drive 40-Core GPU) $3999",
+   "Apple Mac Studio (M5 Max: 18-Core CPU, 40-Core GPU, 16-Core Neural Engine), 64GB Unified RAM, 1TB SSD $3699",
+   "Apple Mac Studio Desktop (2026): M5 Max, 36GB RAM, 512GB SSD",
+   "Apple Mac Studio w/ 3 Year AppleCare+ Plan (M3 Ultra, 28-Core CPU, 96GB RAM, 1TB SSD) $4599 + Free Shipping",
+   "Apple Mac Studio w/ 3 Year AppleCare+: M4 Max, 14-Core CPU, 36GB RAM, 512GB SSD",
+   "Costco Members: Mac Studio Desktop: M5 Ultra, 96GB RAM, 1TB SS",
+   "Renewed: Apple Mac Studio (2023): M2 Max 12-Core / 30-Core, 32GB Memory, 512GB SSD",
+   "Select Stores: Apple Mac Studio Desktop (2026): M5 Max, 36GB RAM, 512GB SSD"
+  ],
+  "apple_store": [
+   "m5max-18-32 $2499",
+   "m5max-18-40 $3099",
+   "m5ultra-30-64 $5499",
+   "m5ultra-36-80 $6799"
+  ]
+ }
+}

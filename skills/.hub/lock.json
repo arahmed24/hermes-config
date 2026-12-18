@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "installed": {
+    "design-md": {
+      "source": "official",
+      "identifier": "official/creative/design-md",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:4a0a7a757630dc24",
+      "install_path": "creative/design-md",
+      "files": [
+        "SKILL.md",
+        "templates/starter.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-11-02T21:44:31.078772+00:00",
+      "updated_at": "2026-11-02T21:44:31.078772+00:00"
+    },
+    "gif-search": {
+      "source": "official",
+      "identifier": "official/media/gif-search",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:c52e93aa81099829",
+      "install_path": "media/gif-search",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-11-02T21:44:31.092746+00:00",
+      "updated_at": "2026-11-02T21:44:31.092746+00:00"
+    },
+    "songsee": {
+      "source": "official",
+      "identifier": "official/media/songsee",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:2cb6f1b3d64e8141",
+      "install_path": "media/songsee",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-11-02T21:44:31.093153+00:00",
+      "updated_at": "2026-11-02T21:44:31.093153+00:00"
+    },
+    "box": {
+      "source": "official",
+      "identifier": "official/productivity/box",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:de13336d7d0c5056",
+      "install_path": "productivity/box",
+      "files": [
+        "SKILL.md",
+        "references/bulk-operations.md",
+        "references/cli-guide.md",
+        "references/content-workflows.md",
+        "references/hubs.md",
+        "references/oauth-setup.md",
+        "references/rest-api.md",
+        "references/sdk-development.md",
+        "references/search-and-ai.md",
+        "references/troubleshooting.md",
+        "references/webhooks-and-events.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-11-02T21:44:31.099763+00:00",
+      "updated_at": "2026-11-02T21:44:31.099763+00:00"
+    },
+    "llm-wiki": {
+      "source": "official",
+      "identifier": "official/research/llm-wiki",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:39cea7fa9481cfea",
+      "install_path": "research/llm-wiki",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-11-02T21:44:31.101735+00:00",
+      "updated_at": "2026-11-02T21:44:31.101735+00:00"
+    }
+  }
+}

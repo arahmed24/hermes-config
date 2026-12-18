@@ -1,0 +1,20 @@
+# Upgrading Hermes (git install, launchd-supervised gateway)
+
+Verified on macOS with a launchd-supervised gateway (`ai.hermes.gateway`), v0.22.6 → v0.22.7.
+
+## Procedure
+1. **`hermes update`** — updates the git checkout in place and reports `vX → vY [detached @ <commit>]`. The tail output is the whole story: config status ("Configuration is up to date" = no migration owed; otherwise a config-version bump is noted), per-profile "user-modified config" notes, and what happened to each gateway process. It does **not** finish the whole job by itself: the tail may list plugin updates available per profile (apply with `hermes plugins update`, or enable `hermes plugins auto-update`), a bundled-skills sync to named profiles (user-modified skills are kept, not overwritten — `hermes skills list-modified` shows them), and profiles that opted out of skills entirely. Report those as pending options; don't silently run plugin updates the user didn't ask for.
+2. **Do NOT restart the gateway yourself after the update.** When the update runs inside a gateway's process tree (the normal case — the agent runs it from a gateway session), the update already signals the running process. It enters a **graceful drain**: `~/.hermes/logs/gateway.log` shows `SIGUSR1 received ... graceful gateway restart` then `Restart deferred: waiting on N active work unit(s) (cap=1800s)`. The process finishes its in-flight turns (including the one you are in) and exits; the launchd supervisor relaunches it on the new code. Killing it manually kills your own session.
+3. **Verify without acting**: `hermes gateway status` → "✓ Service definition matches the current Hermes install"; `hermes --version` from any CLI process reports the new version. The fleet check may still flag the draining process as STALE — expected. **The PID in `launchctl list` / gateway status is the launchd supervisor wrapper, which does not change across the relaunch — it proves nothing about which code is serving.** Proof of relaunch = the old gateway PID (named in the log's `Restart deferred` / `waiting on` line) has exited, a new gateway PID is serving, and the fleet STALE flag clears. Until then the process is still draining pre-update code, however long that takes within the cap.
+4. **Proof it's live** = the first user message after the relaunch is served by the new process (version check a few minutes later, or the user pinging for it).
+
+## Read the update's warnings before acting (most are not failures)
+- `Fleet version check: ✗ (pid NNN) @ <old-commit> — STALE` and `⚠ Stale gateways keep serving pre-update code until restarted` = the still-draining process. Self-resolves when the drain completes.
+- `⚠ A previous hermes update pulled new code but did not restart running gateways` (printed by LATER CLI commands, including `hermes gateway status`) = the same draining process; it is not a fresh failure. Do not chain `hermes gateway restart` from inside that process tree.
+- "Stopped N manual gateway process(es) that had no supervisor to respawn them" = the update intentionally stopped an unsupervised `hermes gateway run` process. Relaunch with `hermes gateway run` only if that instance was supposed to keep running.
+- **Only intervene when the relaunch never happens**: check `launchctl list | grep hermes` (service present? PID changing?) and `tail ~/.hermes/logs/gateway.log` for a crash loop; then `launchctl kickstart -k gui/$(id -u)/ai.hermes.gateway` — from a process that is NOT the dying gateway.
+
+## Pitfalls
+- **Judge the version by number + commit, not the release date** — patch releases keep the original date tag (0.22.7 was still dated 2026.9.24).
+- **Config versioning**: `~/.hermes/config.yaml` carries `_config_version`; if the update bumps it, follow the update output / `hermes config migrate` rather than hand-editing (hand-editing config.yaml is a standing rule-out).
+- **The 1800 s drain cap is the only real failure mode**: if a turn wedges past the cap, the force drain fires and the supervisor still relaunches — the cost is an amputated turn, not a stuck gateway.

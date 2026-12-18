@@ -1,0 +1,50 @@
+{
+ "prev": {
+  "refurb": [
+   "(no-refurb-units)"
+  ],
+  "slickdeals": [
+   "Select Stores: Apple Mac Studio Desktop (2026): M5 Max, 48GB RAM, 1TB SSD $2799.99",
+   "Select Stores: Apple Mac Studio Desktop (2026): M5 Max, 36GB RAM, 512GB SSD",
+   "$2299.99 | Apple 2026 Mac Studio Desktop Computer M5 Max chip: 36GB/512GB at Amazon",
+   "Renewed: Apple Mac Studio (2023): M2 Max 12-Core / 30-Core, 32GB Memory, 512GB SSD",
+   "Apple Mac Studio MU973LL/A (Early 2025) M3 Ultra 28-Core CPU; 96GB / 1TB SSD; 60-Core GPU 3599.99 In-Store Pickup Only $3599.99",
+   "New Open Box: Apple Mac Studio (2022 Model): M1 Max, 32GB RAM, 512GB SSD, MacOS",
+   "Refurb: Apple Mac Studio (2023): M2 Max 12-Core / 30-Core, 32GB Memory, 512GB SSD",
+   "Apple Mac Studio: M2 Ultra 24-Core, 64GB RAM, 1TB SSD, 60-Core GPU 32-Core Neural Engine, MacOS $2299.98",
+   "Apple Mac Studio Desktop: M4 Max Chip, 512GB SSD, 32GB RAM, MacOS (Early 2025)",
+   "Apple Mac Studio Desktop: M4 Max 14-Core, 36GB RAM, 512GB SSD"
+  ],
+  "apple_store": [
+   "m5ultra-36-80 $6799",
+   "m5ultra-30-64 $5499",
+   "m5max-18-32 $2499",
+   "m5max-18-40 $3099",
+   "note: 512GB memory option for M5 Ultra coming late October"
+  ]
+ },
+ "latest": {
+  "refurb": [
+   "(no-refurb-units)"
+  ],
+  "slickdeals": [
+   "Select Stores: Apple Mac Studio Desktop (2026): M5 Max, 48GB RAM, 1TB SSD $2799.99",
+   "Select Stores: Apple Mac Studio Desktop (2026): M5 Max, 36GB RAM, 512GB SSD",
+   "$2299.99 | Apple 2026 Mac Studio Desktop Computer M5 Max chip: 36GB/512GB at Amazon",
+   "Renewed: Apple Mac Studio (2023): M2 Max 12-Core / 30-Core, 32GB Memory, 512GB SSD",
+   "Apple Mac Studio MU973LL/A (Early 2025) M3 Ultra 28-Core CPU; 96GB / 1TB SSD; 60-Core GPU 3599.99 In-Store Pickup Only $3599.99",
+   "Refurb: Apple Mac Studio (2023): M2 Max 12-Core / 30-Core, 32GB Memory, 512GB SSD",
+   "New Open Box: Apple Mac Studio (2022 Model): M1 Max, 32GB RAM, 512GB SSD, MacOS",
+   "Apple Mac Studio: M2 Ultra 24-Core, 64GB RAM, 1TB SSD, 60-Core GPU 32-Core Neural Engine, MacOS $2299.98",
+   "Apple Mac Studio Desktop: M4 Max Chip, 512GB SSD, 32GB RAM, MacOS (Early 2025)",
+   "Apple Mac Studio Desktop: M4 Max 14-Core, 36GB RAM, 512GB SSD"
+  ],
+  "apple_store": [
+   "m5ultra-36-80 $6799",
+   "m5ultra-30-64 $5499",
+   "m5max-18-32 $2499",
+   "m5max-18-40 $3099",
+   "note: 512GB memory option for M5 Ultra coming late October"
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "prev": {
+  "prices": [
+   "ENPH=ERR(HTTPError429)",
+   "SEDG=ERR(HTTPError429)"
+  ],
+  "news": [
+   "FCC bans foreign-produced solar inverters - pv magazine USA@pv-magazine-usa.com",
+   "FCC Adds Foreign-Produced Power Inverters and Robots to Covered \u2026@www.fcc.gov",
+   "National Security Determination on the Threat Posed by Foreign \u2026@www.fcc.gov",
+   "FACT SHEET: FCC Updates Covered List to Include Foreign \u2026@docs.fcc.gov"
+  ]
+ },
+ "latest": {
+  "prices": [
+   "ENPH=ERR(HTTPError429)",
+   "SEDG=ERR(HTTPError429)"
+  ],
+  "news": [
+   "FCC bans foreign-produced solar inverters - pv magazine USA@pv-magazine-usa.com",
+   "FCC Adds Foreign-Produced Power Inverters and Robots to Covered \u2026@www.fcc.gov",
+   "National Security Determination on the Threat Posed by Foreign \u2026@www.fcc.gov",
+   "FACT SHEET: FCC Updates Covered List to Include Foreign \u2026@docs.fcc.gov"
+  ]
+ }
+}
