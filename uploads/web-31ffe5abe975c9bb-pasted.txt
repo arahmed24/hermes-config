@@ -1,0 +1,45 @@
+arahmed@MacStudioM5 ~ % # Check if there's a cached identity issue
+sudo dscacheutil -flushcache
+sudo killall -HUP mDNSResponder
+
+# Check the user's authentication authority
+sudo dscl . -read /Users/arahmed AuthenticationAuthority
+
+# Also check if there's a group restriction
+sudo dscl . -read /Groups/com.apple.access_ssh | grep -E "(GroupMembership|gid)" 
+
+# And verify the user is in that group
+groups arahmed
+
+quote> 
+arahmed@MacStudioM5 ~ % clear
+
+
+
+
+
+
+
+
+arahmed@MacStudioM5 ~ % sudo dscacheutil -flushcache
+sudo killall -HUP mDNSResponder
+arahmed@MacStudioM5 ~ % sudo dscl . -read /Users/arahmed AuthenticationAuthority 
+
+AuthenticationAuthority: ;ShadowHash;HASHLIST:<SALTED-SHA512-PBKDF2,SRP-RFC5054-4096-SHA512-PBKDF2> ;SecureToken; ;Kerberosv5;;arahmed@LKDC:SHA1.347217FB78A129E3EC875A2F76CF37D169B3F64D;LKDC:SHA1.347217FB78A129E3EC875A2F76CF37D169B3F64D;
+arahmed@MacStudioM5 ~ % sudo dscl . -read /Groups/com.apple.access_ssh | grep -E "(GroupMembership|gid)"
+
+arahmed@MacStudioM5 ~ % ssh -o StrictHostKeyChecking=no arahmed@localhost "echo local connection works"
+2026-12-18 21:08:57.281404-0500 0x1b11b2   Error       0x0                  5645   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:08:57.281404-0500 0x1b11b2   Error       0x0                  5645   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:08:57.281784-0500 0x1b11b2   Error       0x0                  5645   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:08:57.281784-0500 0x1b11b2   Error       0x0                  5645   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:08:57.281794-0500 0x1b11b2   Error       0x0                  5645   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:08:57.281794-0500 0x1b11b2   Error       0x0                  5645   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:08:57.281881-0500 0x1b11b2   Debug       0x0                  5645   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:08:57.281881-0500 0x1b11b2   Debug       0x0                  5645   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:08:57.286148-0500 0x1b11b2   Activity    0x5aeb40             5645   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:08:57.286148-0500 0x1b11b2   Activity    0x5aeb40             5645   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+Warning: Permanently added 'localhost' (ED25519) to the list of known hosts.
+(arahmed@localhost) Password:
+local connection works
+arahmed@MacStudioM5 ~ %

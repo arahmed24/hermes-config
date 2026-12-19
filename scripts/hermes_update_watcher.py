@@ -35,7 +35,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path("/Users/openclaw/.hermes/hermes-agent")
+REPO = Path("/Users/arahmed/.hermes/hermes-agent")
 STATE = Path.home() / ".hermes" / "cron" / "update-watcher-state.json"
 # Tags already pinged to Asif (JSON list) + when they were first pinged.
 # Keeps the bytes STABLE for a tag that is out but whose go-ahead is still

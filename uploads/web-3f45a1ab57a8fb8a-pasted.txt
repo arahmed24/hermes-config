@@ -1,0 +1,319 @@
+2026-12-18 21:15:12.762488-0500 0x1b1fdd   Default     0x0                  5753   0    sshd: error: /etc/ssh/crypto.conf: line 11: Bad configuration option: HostboundKey
+2026-12-18 21:15:12.762885-0500 0x1b1fdd   Default     0x0                  5753   0    sshd: fatal: /etc/ssh/crypto.conf: terminating, 1 bad configuration options
+2026-12-18 21:15:12.762885-0500 0x1b1fdd   Default     0x0                  5753   0    sshd: fatal: /etc/ssh/crypto.conf: terminating, 1 bad configuration options
+2026-12-18 21:15:21.980189-0500 0x1b2020   Default     0x0                  5754   0    sshd: error: /etc/ssh/crypto.conf: line 11: Bad configuration option: HostboundKey
+2026-12-18 21:15:21.980189-0500 0x1b2020   Default     0x0                  5754   0    sshd: error: /etc/ssh/crypto.conf: line 11: Bad configuration option: HostboundKey
+2026-12-18 21:15:21.980590-0500 0x1b2020   Default     0x0                  5754   0    sshd: fatal: /etc/ssh/crypto.conf: terminating, 1 bad configuration options
+2026-12-18 21:15:21.980590-0500 0x1b2020   Default     0x0                  5754   0    sshd: fatal: /etc/ssh/crypto.conf: terminating, 1 bad configuration options
+
+arahmed@MacStudioM5 ~ % clear
+
+arahmed@MacStudioM5 ~ % sudo grep -v "HostboundKey" /etc/ssh/crypto.conf | sudo tee /etc/ssh/crypto.conf.tmp
+sudo mv /etc/ssh/crypto.conf.tmp /etc/ssh/crypto.conf
+sudo chmod 644 /etc/ssh/crypto.conf
+
+# Default algorithms favoring higher-performance FIPS algorithms
+# in most cases.
+#
+# To configure these SSH algorithms, run the following command:
+#
+# sudo ln -fs crypto/apple.conf /etc/ssh/crypto.conf
+#
+Ciphers ^aes128-gcm@openssh.com,aes256-gcm@openssh.com
+KexAlgorithms ^ecdh-sha2-nistp256
+MACs ^hmac-sha2-256-etm@openssh.com,hmac-sha2-256
+arahmed@MacStudioM5 ~ % sudo grep -v "HostboundKey" /etc/ssh/sshd_config | sudo tee /etc/ssh/sshd_config.tmp
+sudo mv /etc/ssh/sshd_config.tmp /etc/ssh/sshd_config
+sudo chmod 644 /etc/ssh/sshd_config
+#	$OpenBSD: sshd_config,v 1.106 2026/07/10 17:21:19 naddy Exp $
+
+# This is the sshd server system-wide configuration file.  See
+# sshd_config(5) for more information.
+
+# This sshd was compiled with PATH=/usr/bin:/bin:/usr/sbin:/sbin
+
+# The strategy used for options in the default sshd_config shipped with
+# OpenSSH is to specify options with their default value where
+# possible, but leave them commented.  Uncommented options override the
+# default value.
+
+# NOTE: The following Include directive is not part of the default
+# sshd_config shipped with OpenSSH. Options set in the included
+# configuration files generally override those that follow. The defaults
+# only apply to options that have not been explicitly set. Options that
+# appear multiple times keep the first value set, unless they are a
+# multivalue option such as HostKey or IdentityFile.
+Include /etc/ssh/sshd_config.d/*
+
+#Port 22
+#AddressFamily any
+#ListenAddress 0.0.0.0
+#ListenAddress ::
+
+#HostKey /etc/ssh/ssh_host_rsa_key
+#HostKey /etc/ssh/ssh_host_ecdsa_key
+#HostKey /etc/ssh/ssh_host_ed25519_key
+#HostKey /etc/ssh/ssh_host_mldsa44_ed25519_key
+
+# Ciphers and keying
+#RekeyLimit default none
+
+# Logging
+#SyslogFacility AUTH
+#LogLevel INFO
+
+# Authentication:
+
+#LoginGraceTime 2m
+#PermitRootLogin prohibit-password
+#StrictModes yes
+#MaxAuthTries 6
+#MaxSessions 10
+
+#PubkeyAuthentication yes
+
+# The default is to check both .ssh/authorized_keys and .ssh/authorized_keys2
+# but this is overridden so installations will only check .ssh/authorized_keys
+AuthorizedKeysFile	.ssh/authorized_keys
+
+#AuthorizedPrincipalsFile none
+
+#AuthorizedKeysCommand none
+#AuthorizedKeysCommandUser nobody
+
+# For this to work you will also need host keys in /etc/ssh/ssh_known_hosts
+#HostbasedAuthentication no
+# Change to yes if you don't trust ~/.ssh/known_hosts for
+# HostbasedAuthentication
+#IgnoreUserKnownHosts no
+# Don't read the user's ~/.rhosts and ~/.shosts files
+#IgnoreRhosts yes
+
+# To disable tunneled clear text passwords, change to "no" here!
+#PasswordAuthentication yes
+#PermitEmptyPasswords no
+
+# Change to "no" to disable keyboard-interactive authentication.  Depending on
+# the system's configuration, this may involve passwords, challenge-response,
+# one-time passwords or some combination of these and other methods.
+#KbdInteractiveAuthentication yes
+
+# Kerberos options
+#KerberosAuthentication no
+#KerberosOrLocalPasswd yes
+#KerberosTicketCleanup yes
+#KerberosGetAFSToken no
+
+# GSSAPI options
+#GSSAPIAuthentication no
+#GSSAPICleanupCredentials yes
+
+# Set this to 'yes' to enable PAM authentication, account processing,
+# and session processing. If this is enabled, PAM authentication will
+# be allowed through the KbdInteractiveAuthentication and
+# PasswordAuthentication.  Depending on your PAM configuration,
+# PAM authentication via KbdInteractiveAuthentication may bypass
+# the setting of "PermitRootLogin prohibit-password".
+# If you just want the PAM account and session checks to run without
+# PAM authentication, then enable this but set PasswordAuthentication
+# and KbdInteractiveAuthentication to 'no'.
+#UsePAM no
+
+#AllowAgentForwarding yes
+#AllowTcpForwarding yes
+#GatewayPorts no
+#X11Forwarding no
+#X11DisplayOffset 10
+#X11UseLocalhost yes
+#PermitTTY yes
+#PrintMotd yes
+#PrintLastLog yes
+#TCPKeepAlive yes
+#PermitUserEnvironment no
+#Compression delayed
+#ClientAliveInterval 0
+#ClientAliveCountMax 3
+#UseDNS no
+#PidFile /var/run/sshd.pid
+#MaxStartups 10:30:100
+#PermitTunnel no
+#ChrootDirectory none
+#VersionAddendum none
+
+# no default banner path
+#Banner none
+
+# override default of no subsystems
+Subsystem	sftp	/usr/libexec/sftp-server
+
+# Example of overriding settings on a per-user basis
+#Match User anoncvs
+#	X11Forwarding no
+#	AllowTcpForwarding no
+#	PermitTTY no
+#	ForceCommand cvs server
+arahmed@MacStudioM5 ~ % sudo launchctl stop com.openssh.sshd
+sudo launchctl start com.openssh.sshd
+arahmed@MacStudioM5 ~ % 2026-12-18 21:16:04.958707-0500 0x1b21a1   Error       0x0                  5788   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:16:04.958707-0500 0x1b21a1   Error       0x0                  5788   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:16:04.959049-0500 0x1b21a1   Error       0x0                  5788   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:16:04.959049-0500 0x1b21a1   Error       0x0                  5788   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:16:04.959059-0500 0x1b21a1   Error       0x0                  5788   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:16:04.959059-0500 0x1b21a1   Error       0x0                  5788   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:16:04.959149-0500 0x1b21a1   Debug       0x0                  5788   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:16:04.959149-0500 0x1b21a1   Debug       0x0                  5788   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:16:04.963173-0500 0x1b21a1   Activity    0x5b35e0             5788   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:16:04.963173-0500 0x1b21a1   Activity    0x5b35e0             5788   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:17:15.199798-0500 0x1b239b   Error       0x0                  5791   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:17:15.199798-0500 0x1b239b   Error       0x0                  5791   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:17:15.200139-0500 0x1b239b   Error       0x0                  5791   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:17:15.200139-0500 0x1b239b   Error       0x0                  5791   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:17:15.200150-0500 0x1b239b   Error       0x0                  5791   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:17:15.200150-0500 0x1b239b   Error       0x0                  5791   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:17:15.200245-0500 0x1b239b   Debug       0x0                  5791   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:17:15.200245-0500 0x1b239b   Debug       0x0                  5791   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:17:15.204429-0500 0x1b239b   Activity    0x5b3a90             5791   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:17:15.204429-0500 0x1b239b   Activity    0x5b3a90             5791   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:17:28.808133-0500 0x1b2408   Error       0x0                  5794   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:17:28.808133-0500 0x1b2408   Error       0x0                  5794   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:17:28.808525-0500 0x1b2408   Error       0x0                  5794   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:17:28.808525-0500 0x1b2408   Error       0x0                  5794   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:17:28.808537-0500 0x1b2408   Error       0x0                  5794   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:17:28.808537-0500 0x1b2408   Error       0x0                  5794   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:17:28.808638-0500 0x1b2408   Debug       0x0                  5794   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:17:28.808638-0500 0x1b2408   Debug       0x0                  5794   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:17:28.812524-0500 0x1b2408   Activity    0x5b3b40             5794   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:17:28.812524-0500 0x1b2408   Activity    0x5b3b40             5794   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:20:11.658002-0500 0x1b298f   Error       0x0                  5805   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:20:11.658002-0500 0x1b298f   Error       0x0                  5805   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:20:11.658515-0500 0x1b298f   Error       0x0                  5805   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:20:11.658515-0500 0x1b298f   Error       0x0                  5805   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:20:11.658524-0500 0x1b298f   Error       0x0                  5805   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:20:11.658524-0500 0x1b298f   Error       0x0                  5805   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:20:11.658619-0500 0x1b298f   Debug       0x0                  5805   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:20:11.658619-0500 0x1b298f   Debug       0x0                  5805   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:20:11.663318-0500 0x1b298f   Activity    0x5b46e0             5805   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:20:11.663318-0500 0x1b298f   Activity    0x5b46e0             5805   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:21:38.285851-0500 0x1b2bd9   Error       0x0                  5808   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:21:38.285851-0500 0x1b2bd9   Error       0x0                  5808   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:21:38.286280-0500 0x1b2bd9   Error       0x0                  5808   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:21:38.286280-0500 0x1b2bd9   Error       0x0                  5808   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:21:38.286293-0500 0x1b2bd9   Error       0x0                  5808   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:21:38.286293-0500 0x1b2bd9   Error       0x0                  5808   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:21:38.286399-0500 0x1b2bd9   Debug       0x0                  5808   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:21:38.286399-0500 0x1b2bd9   Debug       0x0                  5808   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:21:38.291226-0500 0x1b2bd9   Activity    0x5b4b50             5808   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:21:38.291226-0500 0x1b2bd9   Activity    0x5b4b50             5808   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:21:43.763929-0500 0x1b2c1c   Error       0x0                  5811   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:21:43.763929-0500 0x1b2c1c   Error       0x0                  5811   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:21:43.764390-0500 0x1b2c1c   Error       0x0                  5811   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:21:43.764390-0500 0x1b2c1c   Error       0x0                  5811   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:21:43.764414-0500 0x1b2c1c   Error       0x0                  5811   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:21:43.764414-0500 0x1b2c1c   Error       0x0                  5811   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:21:43.764561-0500 0x1b2c1c   Debug       0x0                  5811   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:21:43.764561-0500 0x1b2c1c   Debug       0x0                  5811   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:21:43.768518-0500 0x1b2c1c   Activity    0x5b4c30             5811   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:21:43.768518-0500 0x1b2c1c   Activity    0x5b4c30             5811   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:21:49.758624-0500 0x1b2c5a   Error       0x0                  5817   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:21:49.758624-0500 0x1b2c5a   Error       0x0                  5817   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:21:49.759048-0500 0x1b2c5a   Error       0x0                  5817   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:21:49.759048-0500 0x1b2c5a   Error       0x0                  5817   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:21:49.759059-0500 0x1b2c5a   Error       0x0                  5817   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:21:49.759059-0500 0x1b2c5a   Error       0x0                  5817   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:21:49.759180-0500 0x1b2c5a   Debug       0x0                  5817   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:21:49.759180-0500 0x1b2c5a   Debug       0x0                  5817   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:21:49.763859-0500 0x1b2c5a   Activity    0x5b4d20             5817   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:21:49.763859-0500 0x1b2c5a   Activity    0x5b4d20             5817   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:22:07.471495-0500 0x1b2ce7   Error       0x0                  5821   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:22:07.471495-0500 0x1b2ce7   Error       0x0                  5821   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:22:07.471887-0500 0x1b2ce7   Error       0x0                  5821   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:22:07.471887-0500 0x1b2ce7   Error       0x0                  5821   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:22:07.471897-0500 0x1b2ce7   Error       0x0                  5821   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:22:07.471897-0500 0x1b2ce7   Error       0x0                  5821   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:22:07.471987-0500 0x1b2ce7   Debug       0x0                  5821   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:22:07.471987-0500 0x1b2ce7   Debug       0x0                  5821   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:22:07.475865-0500 0x1b2ce7   Activity    0x5b4df0             5821   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:22:07.475865-0500 0x1b2ce7   Activity    0x5b4df0             5821   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+
+arahmed@MacStudioM5 ~ % mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+touch ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+
+echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDGTcdGlwN+210bRR8VPiIwY+1Czsgi1B/vKhrFUUxfG hermes-automation@macstudio-m2' >> ~/.ssh/authorized_keys
+
+arahmed@MacStudioM5 ~ % 2026-12-18 21:23:21.599862-0500 0x1b2f18   Error       0x0                  5829   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:23:21.599862-0500 0x1b2f18   Error       0x0                  5829   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:23:21.600278-0500 0x1b2f18   Error       0x0                  5829   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:23:21.600278-0500 0x1b2f18   Error       0x0                  5829   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:23:21.600290-0500 0x1b2f18   Error       0x0                  5829   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:23:21.600290-0500 0x1b2f18   Error       0x0                  5829   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:23:21.600408-0500 0x1b2f18   Debug       0x0                  5829   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:23:21.600408-0500 0x1b2f18   Debug       0x0                  5829   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:23:21.604961-0500 0x1b2f18   Activity    0x5b5090             5829   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:23:21.604961-0500 0x1b2f18   Activity    0x5b5090             5829   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:23:21.897981-0500 0x1b2f36   Error       0x0                  5836   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:23:21.897981-0500 0x1b2f36   Error       0x0                  5836   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:23:21.898325-0500 0x1b2f36   Error       0x0                  5836   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:23:21.898325-0500 0x1b2f36   Error       0x0                  5836   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:23:21.898335-0500 0x1b2f36   Error       0x0                  5836   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:23:21.898335-0500 0x1b2f36   Error       0x0                  5836   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:23:21.898428-0500 0x1b2f36   Debug       0x0                  5836   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:23:21.898428-0500 0x1b2f36   Debug       0x0                  5836   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:23:21.902300-0500 0x1b2f36   Activity    0x5b5130             5836   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:23:21.902300-0500 0x1b2f36   Activity    0x5b5130             5836   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:23:35.788205-0500 0x1b302f   Error       0x0                  5842   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:23:35.788205-0500 0x1b302f   Error       0x0                  5842   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:23:35.788578-0500 0x1b302f   Error       0x0                  5842   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:23:35.788578-0500 0x1b302f   Error       0x0                  5842   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:23:35.788590-0500 0x1b302f   Error       0x0                  5842   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:23:35.788590-0500 0x1b302f   Error       0x0                  5842   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:23:35.788697-0500 0x1b302f   Debug       0x0                  5842   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:23:35.788697-0500 0x1b302f   Debug       0x0                  5842   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:23:35.792608-0500 0x1b302f   Activity    0x5b5290             5842   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:23:35.792608-0500 0x1b302f   Activity    0x5b5290             5842   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+
+arahmed@MacStudioM5 ~ % top                                 
+arahmed@MacStudioM5 ~ % 
+arahmed@MacStudioM5 ~ % 
+arahmed@MacStudioM5 ~ % 
+arahmed@MacStudioM5 ~ % 
+arahmed@MacStudioM5 ~ % exit
+zsh: you have running jobs.
+arahmed@MacStudioM5 ~ % exit
+zsh: warning: 2 jobs SIGHUPed
+Connection to macstudiom5 closed.
+arahmed@Mac ~ % ssh 192.168.1.21
+The authenticity of host '192.168.1.21 (192.168.1.21)' can't be established.
+ED25519 key fingerprint is: SHA256:1ToN0B4DrxZs3QpnFdaVHsDouoHdk6myLnDn9KE4M7Q
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '192.168.1.21' (ED25519) to the list of known hosts.
+(arahmed@192.168.1.21) Password: 
+
+arahmed@Mac ~ % ssh root@192.168.1.21
+(root@192.168.1.21) Password: 
+Linux UnifiServertranquillocasa 3.18.44-ui-qcom #1 SMP Wed Nov 25 19:46:12 CST 2026 aarch64
+
+Firmware version: v6.1.7
+                .--.__
+  ______ __ .--(    ) )-.   __ __                    __
+ |      |  (._____.__.___)_|  |  |__ _____ __ __   _|  |_
+ |   ---|  ||  _  |  |  |  _  |    <|  -__|  |  | |_    _|
+ |______|__||_____|_____|_____|__|__|_____|___  |   |__|
+        (c) 2026 Ubiquiti Inc.            |_____|
+
+      Welcome to the CloudKey Plus!
+
+********************************* NOTICE **********************************
+* By logging in to, accessing, or using any Ubiquiti product, you are     *
+* signifying that you have read our Terms of Service (ToS) and End User   *
+* License Agreement (EULA), understand their terms, and agree to be       *
+* fully bound to them. The use of CLI (Command Line Interface) can        *
+* potentially harm Ubiquiti devices and result in lost access to them and *
+* their data. By proceeding, you acknowledge that the use of CLI to       *
+* modify device(s) outside of their normal operational scope, or in any   *
+* manner inconsistent with the ToS or EULA, will permanently and          *
+* irrevocably void any applicable warranty.                               *
+***************************************************************************
+root@UnifiServertranquillocasa:~#

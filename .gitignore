@@ -6,6 +6,9 @@ secrets/
 *.pem
 *.p12
 *.pfx
+webapp/session-token
+webapp/native-sign-in-tokens.json
+webapp/sign-in-registration.json
 
 # Sensitive data
 sessions/
@@ -19,6 +22,9 @@ bootstrap-cache/
 # Runtime data
 runtime/
 state/
+environments/
+attachments/
+bot_relay/
 *.lock
 *.pid
 

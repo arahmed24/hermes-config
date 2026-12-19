@@ -35,7 +35,13 @@ Group `emporia_daily` by `day` and sum Mains_A+Mains_B for a whole-house daily f
 
 **Monthly/seasonal baseline:** group by `substr(day,1,7)` and report per month: whole-house total, non-EV (= total − Branch_5), AC (Branch_1–4), HVAC (Branch_6/7). If the collector started mid-month, divide by days-present and project to a full month before averaging. House baselines (as of Oct 2026, 101 days collected): ~29,000 kWh/yr; daily median 82 kWh; winter ~53/day → August ~99/day; EV 170–405 kWh/month.
 
+## Cron watcher scripts
+
+Standalone watcher scripts under `~/.hermes/scripts/` (e.g. `w100_watch.py` — appends every Aqara W100 office temp/humidity/battery change to `~/.hermes/cache/w100_office_watch.csv`, state in `w100_watch.state`) are run by cron jobs every 10 min. A 3-hour gap in the CSV rows means the job stopped firing, not that the sensor went quiet — the script writes a row on every run because the timestamp always differs.
+
 ## Pitfalls
+
+- **Scripts that hardcode `/Users/openclaw` break after the home-dir migration.** The host home is now `/Users/arahmed`; `/Users/openclaw` no longer exists, so any watcher reading `openclaw` secrets/cache paths dies with `FileNotFoundError` (bit `w100_watch.py` 2026-12-18; the cron job's prompt text also still says `cd /Users/openclaw`, which is harmless as long as the script itself self-locates). Fix: derive paths from `os.path.expanduser('~')` in every script instead of a literal home directory. Also verify whether a run failure is the script or the Hermes runtime — `RuntimeStoreError: invalid_params` in `~/.hermes/cron/output/<jobid>/*.md` is an infra error, unrelated to the script, so `failure_streak` on a job can be non-zero even when the script is fine.
 
 - **Don't trust the session's date label over the data.** `readings`/`climate` `ts` is UTC (`...Z`), and a long session's "today" label can lag a day while the collectors keep writing. Before labeling an `emporia_daily` row "today/yesterday", cross-check `max(ts)` in `readings` or `climate` — the DB's newest timestamp is ground truth for the clock.
 

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "generation": "780fc225d129f201",
+  "revision": 8,
+  "values": {
+    "hermes.desktop.guidance.v1": "{\"firstTimeSplash\":\"not_applicable\",\"renameSplash\":\"seen\"}",
+    "hermes.desktop.showAllProfiles": "true",
+    "hermes.desktop.tips.last.v1": "composer-mentions",
+    "hermes.desktop.tips.shownAt.v1": "{\"command-palette\":1797626746441,\"composer-mentions\":1797648953802}",
+    "hermes.desktop.tips.next.v1": "1797670553802",
+    "hermes.desktop.model-presets": "{\"custom:studio::qwen4-35b-a3b:latest\":{\"effort\":\"medium\",\"serviceTier\":\"normal\",\"fast\":false}}"
+  }
+}

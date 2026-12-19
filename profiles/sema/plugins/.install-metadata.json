@@ -2,13 +2,13 @@
   "google": {
     "catalog": {
       "name": "google",
-      "pin": "4ddf7c2c7ed6d4664e7c17b24f17c20e94225116",
+      "pin": "035163ebd1e1163f5ae3bb9a4510781372ace7ca",
       "repo": "https://github.com/NousResearch/hermes-official-plugins",
-      "sha": "4ddf7c2c7ed6d4664e7c17b24f17c20e94225116",
+      "sha": "035163ebd1e1163f5ae3bb9a4510781372ace7ca",
       "tier": "official"
     },
     "pinned": true,
-    "revision": "4ddf7c2c7ed6d4664e7c17b24f17c20e94225116",
+    "revision": "035163ebd1e1163f5ae3bb9a4510781372ace7ca",
     "source": "https://github.com/NousResearch/hermes-official-plugins#google"
   },
   "hermes-mobile-app-connector": {
@@ -26,25 +26,25 @@
   "qqbot": {
     "catalog": {
       "name": "qqbot",
-      "pin": "a2cd37a61a887b9f82125be046bb7e096e349610",
+      "pin": "29d4315d151fed9cd4c8c4e196f3dc5007ad4167",
       "repo": "https://github.com/NousResearch/hermes-official-plugins",
-      "sha": "a2cd37a61a887b9f82125be046bb7e096e349610",
+      "sha": "29d4315d151fed9cd4c8c4e196f3dc5007ad4167",
       "tier": "official"
     },
     "pinned": true,
-    "revision": "a2cd37a61a887b9f82125be046bb7e096e349610",
+    "revision": "29d4315d151fed9cd4c8c4e196f3dc5007ad4167",
     "source": "https://github.com/NousResearch/hermes-official-plugins#qqbot"
   },
   "weixin": {
     "catalog": {
       "name": "weixin",
-      "pin": "53b5b5b543e65c27c110bb985a7b36117d85274e",
+      "pin": "29d4315d151fed9cd4c8c4e196f3dc5007ad4167",
       "repo": "https://github.com/NousResearch/hermes-official-plugins",
-      "sha": "53b5b5b543e65c27c110bb985a7b36117d85274e",
+      "sha": "29d4315d151fed9cd4c8c4e196f3dc5007ad4167",
       "tier": "official"
     },
     "pinned": true,
-    "revision": "53b5b5b543e65c27c110bb985a7b36117d85274e",
+    "revision": "29d4315d151fed9cd4c8c4e196f3dc5007ad4167",
     "source": "https://github.com/NousResearch/hermes-official-plugins#weixin"
   }
 }

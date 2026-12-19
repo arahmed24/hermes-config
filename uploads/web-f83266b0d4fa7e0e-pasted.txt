@@ -1,0 +1,41 @@
+0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:11:48.434331-0500 0x1b1834   Error       0x0                  5683   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:11:48.434345-0500 0x1b1834   Error       0x0                  5683   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:11:48.434345-0500 0x1b1834   Error       0x0                  5683   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:11:48.434446-0500 0x1b1834   Debug       0x0                  5683   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:11:48.434446-0500 0x1b1834   Debug       0x0                  5683   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:11:48.438491-0500 0x1b1834   Activity    0x5b0a90             5683   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:11:48.438491-0500 0x1b1834   Activity    0x5b0a90             5683   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+arahmed@localhost: Permission denied (publickey,password,keyboard-interactive).
+arahmed@MacStudioM5 ~ % clear
+
+arahmed@MacStudioM5 ~ % # Check the SSH server config for any restrictions
+sudo cat /etc/ssh/sshd_config | grep -v "^#" | grep -v "^$"
+
+# Also check if there's a Match block or override
+sudo cat /etc/ssh/sshd_config | grep -A 20 "^Match"
+
+# And check the system logs for the actual auth failure reason
+sudo log show --predicate 'process == "sshd"' --last 2m --info --debug | grep -iE "(auth|denied|failed|publickey)" | tail -30
+
+quote> 
+arahmed@MacStudioM5 ~ % sudo cat /etc/ssh/sshd_config | grep -v "^#" | grep -v "^$"
+
+Include /etc/ssh/sshd_config.d/*
+AuthorizedKeysFile	.ssh/authorized_keys
+Subsystem	sftp	/usr/libexec/sftp-server
+arahmed@MacStudioM5 ~ % sudo cat /etc/ssh/sshd_config | grep -A 20 "^Match"
+
+arahmed@MacStudioM5 ~ % ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=password arahmed@localhost "echo password auth works"
+
+2026-12-18 21:12:38.025721-0500 0x1b1ae1   Error       0x0                  5701   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:12:38.025721-0500 0x1b1ae1   Error       0x0                  5701   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:12:38.026086-0500 0x1b1ae1   Error       0x0                  5701   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:12:38.026086-0500 0x1b1ae1   Error       0x0                  5701   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:12:38.026097-0500 0x1b1ae1   Error       0x0                  5701   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:12:38.026097-0500 0x1b1ae1   Error       0x0                  5701   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:12:38.026185-0500 0x1b1ae1   Debug       0x0                  5701   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:12:38.026185-0500 0x1b1ae1   Debug       0x0                  5701   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:12:38.030427-0500 0x1b1ae1   Activity    0x5b28c0             5701   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:12:38.030427-0500 0x1b1ae1   Activity    0x5b28c0             5701   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+arahmed@localhost's password:

@@ -7,15 +7,18 @@ Cron wrapper just runs this; it no-ops when nothing changed.
 """
 import csv, json, os, time, urllib.request, datetime
 
-TOK = open('/Users/openclaw/.hermes/secrets/homeassistant.txt').read().strip().splitlines()[-1].strip()
+# Paths derive from the running user's home (was hardcoded to /Users/openclaw,
+# which no longer exists -> FileNotFoundError, 2026-12-18).
+_HOME = os.path.expanduser('~')
+TOK = open(os.path.join(_HOME, '.hermes/secrets/homeassistant.txt')).read().strip().splitlines()[-1].strip()
 # The bare "homeassistant" name has started resolving to the PUBLIC
 # tranquillo.casa IP (no HA on 8123 -> ECONNREFUSED). Try the LAN candidates
 # in order and use the first one that actually serves /api/states with our
 # token. Keep the bare name first so it still wins when LAN split-horizon DNS
 # is healthy.
 CANDIDATES = ['homeassistant', 'homeassistant.tranquillo.casa', '192.168.1.221']
-OUT = '/Users/openclaw/.hermes/cache/w100_office_watch.csv'
-STATE = '/Users/openclaw/.hermes/cache/w100_watch.state'
+OUT = os.path.join(_HOME, '.hermes/cache/w100_office_watch.csv')
+STATE = os.path.join(_HOME, '.hermes/cache/w100_watch.state')
 
 def _probe(host):
     r = urllib.request.Request('http://%s:8123/api/states' % host,

@@ -5,7 +5,7 @@ set -euo pipefail
 # Prefer the Hermes venv python3: /usr/bin/python3 is blocked by the Xcode
 # license prompt (rc=69), and /opt/homebrew/bin/python3 gets Permission denied
 # from the sandboxed terminal (2026-09-15 cron failure).
-export PATH="/Users/openclaw/.hermes/hermes-agent/venv/bin:$PATH"
+export PATH="/Users/arahmed/.hermes/hermes-agent/venv/bin:$PATH"
 Q="${1:?usage: websearch.sh <query> [n]}"
 N="${2:-6}"
 UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'

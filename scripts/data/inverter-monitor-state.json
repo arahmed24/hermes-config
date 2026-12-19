@@ -1,19 +1,6 @@
 {
  "prev": {
   "prices": [
-   "ENPH=$19.69(-1.50%)",
-   "SEDG=$18.21(-2.10%)"
-  ],
-  "news": [
-   "FCC inverter ban poses greater threat to US renewables than FEOC compliance, industry experts warn - Energy-Storage.News@Energy-Storage.News",
-   "FCC bans foreign-produced solar inverters - pv magazine USA@pv magazine USA",
-   "FCC removes eligible 45X inverters from foreign ban, includes wired ones - PV Tech@PV Tech",
-   "US manufacturing poised to meet new inverter demand following FCC ban on foreign power inverters - Wood Mackenzie@Wood Mackenzie",
-   "Imports of Foreign-Made Power Inverters, Autonomous Robots Banned by FCC - Sandler, Travis &amp; Rosenberg, P.A.@Sandler, Travis &amp; Rosenberg, P.A."
-  ]
- },
- "latest": {
-  "prices": [
    "ENPH=$20.57(+4.47%)",
    "SEDG=$19.28(+5.88%)"
   ],
@@ -23,6 +10,19 @@
    "US manufacturing poised to meet new inverter demand following FCC ban on foreign power inverters - Wood Mackenzie@Wood Mackenzie",
    "FCC removes eligible 45X inverters from foreign ban, includes wired ones - PV Tech@PV Tech",
    "Imports of Foreign-Made Power Inverters, Autonomous Robots Banned by FCC - Sandler, Travis &amp; Rosenberg, P.A.@Sandler, Travis &amp; Rosenberg, P.A."
+  ]
+ },
+ "latest": {
+  "prices": [
+   "ENPH=$21.55(+4.76%)",
+   "SEDG=$19.98(+3.63%)"
+  ],
+  "news": [
+   "FCC bans foreign-produced solar inverters - pv magazine USA@pv magazine USA",
+   "US manufacturing poised to meet new inverter demand following FCC ban on foreign power inverters - Wood Mackenzie@Wood Mackenzie",
+   "FCC removes eligible 45X inverters from foreign ban, includes wired ones - PV Tech@PV Tech",
+   "FCC inverter ban poses greater threat to US renewables than FEOC compliance, industry experts warn - Energy-Storage.News@Energy-Storage.News",
+   "FCC bans new foreign inverter imports - Solar Power World@Solar Power World"
   ]
  }
 }

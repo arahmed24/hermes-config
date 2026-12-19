@@ -1,39 +1,5 @@
 {
  "prev": {
-  "total": 473,
-  "free": [
-   "google/gemma-4-26b-a4b-it:free",
-   "google/gemma-4-31b-it:free",
-   "google/lyria-3-clip-preview",
-   "google/lyria-3-pro-preview",
-   "google/lyria-4",
-   "liquid/lfm-3-1.7b:free",
-   "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-   "nvidia/nemotron-3-ultra-550b-a55b:free",
-   "nvidia/nemotron-3.5-lightning:free",
-   "nvidia/nemotron-3.5-super-vl:free",
-   "openrouter/free",
-   "recursive/flint-v1.1:free",
-   "scaledown/toolcall-fast:free",
-   "scaledown/toolcall:free",
-   "z-ai/glm-5.3:free",
-   "~recursive/flint-latest:free",
-   "~z-ai/glm-latest:free"
-  ],
-  "new7": [
-   "deepseek/deepseek-v4.1-flash-1214 (day 1)",
-   "deepseek/deepseek-v4.1-flash-1214:batch (day 1)",
-   "google/gemini-nano-banana-3 (day 7)",
-   "google/lyria-4 (day 0)",
-   "juice/juice-1 (day 0)",
-   "meta/muse-ember-1.1 (day 7)",
-   "openai/gpt-6.3-astra (day 4)",
-   "openai/gpt-6.3-astra:batch (day 4)",
-   "qwen/qwen3.8-flash-next (day 0)",
-   "scaledown/toolcall-fast:free (day 0)"
-  ]
- },
- "latest": {
   "total": 472,
   "free": [
    "google/gemma-4-26b-a4b-it:free",
@@ -55,13 +21,58 @@
    "~z-ai/glm-latest:free"
   ],
   "new7": [
-   "deepseek/deepseek-v4.1-flash-1214 (day 2)",
-   "deepseek/deepseek-v4.1-flash-1214:batch (day 2)",
-   "google/lyria-4 (day 1)",
-   "juice/juice-1 (day 1)",
-   "openai/gpt-6.3-astra (day 5)",
-   "openai/gpt-6.3-astra:batch (day 5)",
-   "scaledown/toolcall-fast:free (day 1)"
+   "deepseek/deepseek-v4.1-flash-1214 (day 3)",
+   "deepseek/deepseek-v4.1-flash-1214:batch (day 3)",
+   "deepseek/deepseek-v4.1-flash-1214:tee (day 3)",
+   "google/lyria-4 (day 2)",
+   "juice/juice-1 (day 2)",
+   "mistralai/mistral-5-flash (day 0)",
+   "mistralai/mistral-5-nano (day 0)",
+   "openai/gpt-6.3-astra (day 6)",
+   "openai/gpt-6.3-astra:batch (day 6)",
+   "scaledown/toolcall-fast:free (day 2)"
+  ]
+ },
+ "latest": {
+  "total": 479,
+  "free": [
+   "google/gemma-4-26b-a4b-it:free",
+   "google/gemma-4-31b-it:free",
+   "google/lyria-3-clip-preview",
+   "google/lyria-3-pro-preview",
+   "google/lyria-4",
+   "liquid/lfm-3-1.7b:free",
+   "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "nvidia/nemotron-3-ultra-550b-a55b:free",
+   "nvidia/nemotron-3.5-lightning:free",
+   "nvidia/nemotron-3.5-super-vl:free",
+   "openrouter/free",
+   "prime-intellect/intellect-4:free",
+   "recursive/flint-v1.1:free",
+   "scaledown/toolcall-fast:free",
+   "scaledown/toolcall:free",
+   "z-ai/glm-5.3:free",
+   "~recursive/flint-latest:free",
+   "~z-ai/glm-latest:free"
+  ],
+  "new7": [
+   "deepseek/deepseek-v4.1-flash-1214 (day 4)",
+   "deepseek/deepseek-v4.1-flash-1214:batch (day 4)",
+   "deepseek/deepseek-v4.1-flash-1214:tee (day 4)",
+   "google/gemini-helium (day 0)",
+   "google/gemini-helium:batch (day 0)",
+   "google/lyria-4 (day 3)",
+   "juice/juice-1 (day 3)",
+   "meta/muse-glimmer-1.5 (day 0)",
+   "mistralai/mistral-5-flash (day 1)",
+   "mistralai/mistral-5-nano (day 1)",
+   "nex-agi/nex-ic (day 2)",
+   "openai/gpt-6.3-astra (day 7)",
+   "openai/gpt-6.3-astra:batch (day 7)",
+   "prime-intellect/intellect-4 (day 0)",
+   "prime-intellect/intellect-4:free (day 0)",
+   "scaledown/toolcall-fast:free (day 3)",
+   "~google/gemini-helium-latest (day 0)"
   ]
  }
 }

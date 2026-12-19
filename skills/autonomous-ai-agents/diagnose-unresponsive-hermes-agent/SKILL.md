@@ -119,6 +119,46 @@ Work the ladder in order; each step either clears the layer or names the fault.
     `~/.hermes/hermes-agent/venv/bin/python3` — the `tools/python-3.x` interpreter and
     system `python3.9` both lack `ruamel.yaml`. Back up the config first.
 
+## Migrating a Hermes home between machines (e.g. Mac Mini → Mac Studio)
+
+After moving `~/.hermes` to a new machine/user, every chat can die with
+`workspace_unavailable` ("This chat's working folder no longer exists") because the old
+home path is baked into `state.db`. Three places must be rewritten together — patching
+only one leaves the refusal live:
+
+1. `sessions.cwd`
+2. `state_meta` rows keyed `gateway.local_policy.v1:<session_id>` — both
+   `policy.cwd` and the nested `policy.terminal_json.TERMINAL_CWD`
+3. `gateway_routing.scope` and `entry_json` (delete stale-scope duplicates first — a
+   bulk re-scope hits `UNIQUE constraint failed` when both scopes hold the same key)
+
+**Never rewrite a receipt's `profile_id`.** It is one of the three sha256 inputs to the
+session id (`local_session_id` in `persistence/authority/bindings.py`:
+`sha256(json.dumps([profile_id, principal_id, request_id]))`). The ownership check in
+`gateway/session_local_recovery.py:owned_receipt` recomputes that hash, so a rewritten
+`profile_id` makes every stored id un-derivable → `ValueError: identity mismatch` →
+*every* turn of that session is refused, and the error is unrecoverable in-place (you
+cannot recompute the id without renaming the `state_meta` key, the `sessions` row, and
+every route that embeds it). `policy.cwd` and `TERMINAL_CWD` are safe to rewrite — those
+are the fields `workspace_ready` actually checks. The code's own docstring says
+`profile_id` is "kept as stored" precisely so a moved home still owns its rows.
+
+Detect damage before editing: for each receipt, check
+`session_id == local_session_id(stored profile_id, principal_id, request_id)`. Any row
+failing that was broken by a `profile_id` rewrite. If you already did it, restore
+`profile_id` to the minting value (`/Users/<old-user>/.hermes`) and leave `policy.cwd`
+at the new home — that clears the mismatch without touching live paths.
+
+Also sweep the cron layer: `~/.hermes/cron/jobs.json` (`schedule.display`,
+`schedule.expand`, prompt text, `script`) and `state_meta` rows keyed
+`cron:jobs:<job_id>` (the `schedule` field) carry the old path too, and a cron prompt
+that still says `cd /Users/<old> && …` will keep failing.
+
+Verify with a real turn (`hermes -z "…"`) *and* a grep of `logs/gateway.log` for
+`identity mismatch` / `workspace_unavailable` after a restart — a clean `gateway status`
+proves nothing. Back up `state.db` before each pass; at ~1.9 GB the copy is cheap and
+the receipt rewrite is the one edit you cannot undo.
+
 ## Pitfalls
 
 - **A retired container is documentation.** An older container with the same name prefix

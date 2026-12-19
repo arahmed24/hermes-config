@@ -1,0 +1,46 @@
+ompare] send failed: No such process
+2026-12-18 21:12:38.026086-0500 0x1b1ae1   Error       0x0                  5701   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:12:38.026097-0500 0x1b1ae1   Error       0x0                  5701   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:12:38.026097-0500 0x1b1ae1   Error       0x0                  5701   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:12:38.026185-0500 0x1b1ae1   Debug       0x0                  5701   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:12:38.026185-0500 0x1b1ae1   Debug       0x0                  5701   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:12:38.030427-0500 0x1b1ae1   Activity    0x5b28c0             5701   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:12:38.030427-0500 0x1b1ae1   Activity    0x5b28c0             5701   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+arahmed@localhost's password: 
+
+arahmed@MacStudioM5 ~ % clear
+
+arahmed@MacStudioM5 ~ % sudo cat /etc/ssh/sshd_config.d/* 2>/dev/null
+
+# Options set by macOS that differ from the OpenSSH defaults.
+UsePAM yes
+AcceptEnv LANG LC_*
+Include /etc/ssh/crypto.conf
+arahmed@MacStudioM5 ~ % sudo sysctl -a | grep -i ssh
+
+arahmed@MacStudioM5 ~ % sudo launchctl stop com.openssh.sshd
+sudo /usr/sbin/sshd -d -p 2222 &
+sleep 2
+[3] 5716
+debug1: sshd version OpenSSH_10.6, LibreSSL 3.3.6
+2026-12-18 21:13:29.144122-0500 0x1b1caa   Error       0x0                  5719   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:13:29.144122-0500 0x1b1caa   Error       0x0                  5719   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:13:29.144373-0500 0x1b1caa   Error       0x0                  5719   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:13:29.144373-0500 0x1b1caa   Error       0x0                  5719   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:13:29.144380-0500 0x1b1caa   Error       0x0                  5719   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:13:29.144380-0500 0x1b1caa   Error       0x0                  5719   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:13:29.144435-0500 0x1b1caa   Debug       0x0                  5719   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:13:29.144435-0500 0x1b1caa   Debug       0x0                  5719   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+debug1: private host key #0: ssh-rsa SHA256:xaLSFVIBf0JDNP28ycB+XO8PzvLWQ4RlZcTRCyznyVY
+debug1: private host key #1: ecdsa-sha2-nistp256 SHA256:jOUc2OZXDciLzN64qQ3UhdEvHMHp3zldozRTYuHXcoI
+debug1: private host key #2: ssh-ed25519 SHA256:dHIIwpwCexkOAd4RFKc3IhXjLCOH3BP/bD+IgKJ7/QU
+debug1: Unable to load host key: /etc/ssh/ssh_host_mldsa44_ed25519_key
+2026-12-18 21:13:29.147086-0500 0x1b1caa   Activity    0x5b2c60             5719   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:13:29.147086-0500 0x1b1caa   Activity    0x5b2c60             5719   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+debug1: rexec_argv[1]='-d'
+debug1: rexec_argv[2]='-p'
+debug1: rexec_argv[3]='2222'
+debug1: Bind to port 2222 on ::.
+Server listening on :: port 2222.
+debug1: Bind to port 2222 on 0.0.0.0.
+Server listening on 0.0.0.0 port 2222.

@@ -1,0 +1,68 @@
+arahmed@MacStudioM5 ~ % clear
+
+
+
+
+
+
+
+
+
+
+
+arahmed@MacStudioM5 ~ % # First, check the SSH logs
+sudo log show --predicate 'process == "sshd"' --last 5m | grep -i "arahmed\|denied\|failed"
+
+zsh: command not found: #
+Password:
+Sorry, try again.
+Password:
+2026-12-18 20:58:48.858589-0500 0x1af222   Error       0x0                  5461   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 20:58:48.858593-0500 0x1af222   Error       0x0                  5461   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 20:58:48.858595-0500 0x1af222   Error       0x0                  5461   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 20:58:53.989046-0500 0x1af255   Error       0x0                  5464   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 20:58:53.989051-0500 0x1af255   Error       0x0                  5464   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 20:58:53.989052-0500 0x1af255   Error       0x0                  5464   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 20:58:54.425587-0500 0x1af25f   Error       0x0                  5467   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 20:58:54.425591-0500 0x1af25f   Error       0x0                  5467   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 20:58:54.425594-0500 0x1af25f   Error       0x0                  5467   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 20:58:56.829871-0500 0x1af273   Error       0x0                  5470   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 20:58:56.829876-0500 0x1af273   Error       0x0                  5470   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 20:58:56.829878-0500 0x1af273   Error       0x0                  5470   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 20:59:25.887457-0500 0x1af30f   Error       0x0                  5473   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 20:59:25.887461-0500 0x1af30f   Error       0x0                  5473   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 20:59:25.887464-0500 0x1af30f   Error       0x0                  5473   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:00:54.374262-0500 0x1af8b3   Error       0x0                  5498   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:00:54.374266-0500 0x1af8b3   Error       0x0                  5498   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:00:54.374269-0500 0x1af8b3   Error       0x0                  5498   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:00:55.993521-0500 0x1af8d8   Error       0x0                  5501   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:00:55.993524-0500 0x1af8d8   Error       0x0                  5501   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:00:55.993527-0500 0x1af8d8   Error       0x0                  5501   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:01:18.970239-0500 0x1afa0c   Error       0x0                  5514   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:01:18.970242-0500 0x1afa0c   Error       0x0                  5514   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:01:18.970244-0500 0x1afa0c   Error       0x0                  5514   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:01:20.866682-0500 0x1afa21   Error       0x0                  5520   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:01:20.866686-0500 0x1afa21   Error       0x0                  5520   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:01:20.866688-0500 0x1afa21   Error       0x0                  5520   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:01:22.865210-0500 0x1afa3f   Error       0x0                  5523   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:01:22.865213-0500 0x1afa3f   Error       0x0                  5523   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:01:22.865215-0500 0x1afa3f   Error       0x0                  5523   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:01:24.564227-0500 0x1afa4f   Error       0x0                  5526   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:01:24.564234-0500 0x1afa4f   Error       0x0                  5526   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:01:24.564235-0500 0x1afa4f   Error       0x0                  5526   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:02:01.726733-0500 0x1afb9c   Error       0x0                  5533   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:02:01.726737-0500 0x1afb9c   Error       0x0                  5533   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:02:01.726742-0500 0x1afb9c   Error       0x0                  5533   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+arahmed@MacStudioM5 ~ % # Then check SSH config
+sudo cat /etc/ssh/sshd_config | grep -E "(AuthorizedKeysFile|PubkeyAuthentication|AllowUsers|DenyUsers)"
+
+zsh: command not found: #
+#PubkeyAuthentication yes
+AuthorizedKeysFile	.ssh/authorized_keys
+arahmed@MacStudioM5 ~ % ls -la ~ | head -5
+total 80
+drwxr-x---+ 22 arahmed  staff    704 Dec 18 10:54 .
+drwxr-xr-x   5 root     admin    160 Dec 18 08:08 ..
+-r--------   1 arahmed  staff      7 Dec 18 07:41 .CFUserTextEncoding
+-rw-r--r--@  1 arahmed  staff  10244 Dec 18 10:28 .DS_Store
+arahmed@MacStudioM5 ~ %

@@ -1,0 +1,40 @@
+model:
+  default: qwen4-35b-a3b:latest
+  provider: custom:studio
+  base_url: http://10.0.10.103:11435/v1
+providers:
+  studio:
+    api: http://127.0.0.1:11436/v1
+    name: studio
+    models:
+      qwen4-35b-a3b:latest: {}
+    models_discovered: true
+    default_model: qwen4-35b-a3b:latest
+    transport: chat_completions
+voice:
+  voice_chat_mode: chained
+_config_version: 59
+plugins:
+  enabled:
+    - google
+    - hermes-mobile-app-connector
+    - qqbot
+    - weixin
+  disabled: []
+_default_plugins_installed:
+  - google
+  - hermes-mobile-app-connector
+  - qqbot
+  - weixin
+telegram:
+  enabled: true
+  bot_token: 8714180230:AAErwBaVRbTrZOKqIT2fQS0IMhPRxW8vTFI
+  allowed_users:
+    - 8691236259
+  require_mention: false
+onboarding:
+  seen:
+    profile_build_offered: true
+command_allowlist:
+  - execute_code
+  - ssh_config_write

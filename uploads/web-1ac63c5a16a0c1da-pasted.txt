@@ -1,0 +1,48 @@
+cat ~/.ssh/id_rsa_m2.pub >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+
+zsh: command not found: #
+Generating public/private rsa key pair.
+Your identification has been saved in /Users/arahmed/.ssh/id_rsa_m2
+Your public key has been saved in /Users/arahmed/.ssh/id_rsa_m2.pub
+The key fingerprint is:
+SHA256:CAvW4uW7FK5aVEs/F/DjQEykBcT7f+rIezm8DUIZE34 arahmed@MacStudioM5.tranquillo.casa
+The key's randomart image is:
++---[RSA 4096]----+
+|   oo=B          |
+|   ..=.+         |
+|  + B.= E        |
+| o B.= O o       |
+|  o =.* S        |
+| . . +.o         |
+|  . + .o..       |
+| . o o o*o.      |
+|... . +++=.      |
++----[SHA256]-----+
+arahmed@MacStudioM5 ~ % clear
+
+arahmed@MacStudioM5 ~ % # Copy the M2's public key to the M5's authorized_keys (you already did this)
+# But let's also try adding the M2's key with a different format
+
+# First, check what's currently in authorized_keys
+cat ~/.ssh/authorized_keys
+
+# Then try connecting from the M5 to itself using the key that's already there
+ssh -o StrictHostKeyChecking=no -o PreferredAuthentications=publickey -o PasswordAuthentication=no -i ~/.ssh/id_ed25519 arahmed@localhost "echo test"
+
+zsh: unknown file attribute: y
+zsh: command not found: #
+zsh: command not found: #
+Warning: Identity file /Users/arahmed/.ssh/id_ed25519 not accessible: No such file or directory.
+2026-12-18 21:11:48.433940-0500 0x1b1834   Error       0x0                  5683   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:11:48.433940-0500 0x1b1834   Error       0x0                  5683   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:11:48.434331-0500 0x1b1834   Error       0x0                  5683   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:11:48.434331-0500 0x1b1834   Error       0x0                  5683   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: No such process
+2026-12-18 21:11:48.434345-0500 0x1b1834   Error       0x0                  5683   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:11:48.434345-0500 0x1b1834   Error       0x0                  5683   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] send failed: Invalid argument
+2026-12-18 21:11:48.434446-0500 0x1b1834   Debug       0x0                  5683   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:11:48.434446-0500 0x1b1834   Debug       0x0                  5683   0    sshd: (libsystem_info.dylib) [com.apple.network.libinfo:si_destination_compare] <private>@0 = <private>@0
+2026-12-18 21:11:48.438491-0500 0x1b1834   Activity    0x5b0a90             5683   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+2026-12-18 21:11:48.438491-0500 0x1b1834   Activity    0x5b0a90             5683   0    sshd: (libsystem_info.dylib) Retrieve User by Name
+arahmed@localhost: Permission denied (publickey,password,keyboard-interactive).
+arahmed@MacStudioM5 ~ %

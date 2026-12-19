@@ -14,9 +14,9 @@ implementing OAuth, so this stays in lockstep with the real tool.
 """
 import subprocess, sys, os, re
 
-VENV_PY = "/Users/openclaw/.hermes/hermes-agent/venv/bin/python"
-GCAL = "/Users/openclaw/.openclaw/workspace/tools/gc/gcal.py"
-WORKDIR = "/Users/openclaw/.openclaw/workspace/tools/gc"
+VENV_PY = "/Users/arahmed/.hermes/hermes-agent/venv/bin/python"
+GCAL = "/Users/arahmed/.openclaw/workspace/tools/gc/gcal.py"
+WORKDIR = "/Users/arahmed/.openclaw/workspace/tools/gc"
 
 
 def run(args, timeout=45):
@@ -61,7 +61,7 @@ def main():
                     hashlib.sha256(pk["verifier"].encode()).digest()
                 ).rstrip(b"=").decode()
                 cid = json.load(open(
-                    "/Users/openclaw/.openclaw/workspace/tools/gc/"
+                    "/Users/arahmed/.openclaw/workspace/tools/gc/"
                     "client.json"))["installed"]["client_id"]
                 link = ("https://accounts.google.com/o/oauth2/v2/auth?"
                         "client_id=" + cid +

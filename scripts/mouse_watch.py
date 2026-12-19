@@ -20,7 +20,8 @@ if os.path.exists(_f):
         if line.startswith('PASS'):
             PASS = line.split('=', 1)[1].strip().strip('\'"')
             break
-BASE = '/Volumes/nextcloud/mousewatch'  # NFS shared scratch
+BASE = ('/Volumes/nextcloud/mousewatch' if os.path.isdir('/Volumes/nextcloud')
+        else os.path.expanduser('~/.hermes/cache/scratch/mousewatch'))  # NFS scratch if mounted, else local
 WORK = os.path.join(BASE, 'work')
 CAND = os.path.join(BASE, 'candidates')
 os.makedirs(WORK, exist_ok=True); os.makedirs(CAND, exist_ok=True)

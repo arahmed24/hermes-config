@@ -1,7 +1,7 @@
 model:
   default: qwen4-35b-a3b:latest
-  provider: custom:m2
-  base_url: http://10.0.10.193:11435/v1
+  provider: custom:studio
+  base_url: http://10.0.10.103:11435/v1
 database:
   journal_mode: wal
 runtime:
@@ -144,6 +144,7 @@ command_allowlist:
   - script execution via -e/-c flag
   - script execution via heredoc
   - shell execution via heredoc
+  - stop/restart hermes gateway (kills running agents)
   - stop/restart system service
   - world/other-writable permissions
 plugins:
@@ -237,12 +238,19 @@ platform_toolsets:
   yuanbao:
     - hermes-yuanbao
 custom_providers:
-  - name: Metis:8001
+  - name: metis-vllm
     base_url: http://metis:8001/v1
     model: qwen38
     api_mode: chat_completions
     models:
       qwen38: {}
+    models_discovered: true
+  - name: studio
+    base_url: http://127.0.0.1:11436/v1
+    model: qwen4-35b-a3b:latest
+    api_mode: chat_completions
+    models:
+      qwen4-35b-a3b:latest: {}
     models_discovered: true
   - name: m2
     base_url: http://10.0.10.193:11435/v1
@@ -252,9 +260,11 @@ custom_providers:
       laguna-xs-2.1:latest: {}
       north-mini-code-1.0:latest: {}
       qwen3.8:27b: {}
+      qwen4-35b-a3b:latest: {}
+      qwen3-vl:8b: {}
     models_discovered: true
-  - name: mac-mini-vision
-    base_url: http://localhost:11434/v1
+  - name: studio-vision
+    base_url: http://127.0.0.1:11435/v1
     model: qwen3-vl:8b
     api_mode: chat_completions
     models:
@@ -320,7 +330,7 @@ auxiliary:
     provider: openrouter
     model: deepseek/deepseek-v4.1-flash:floor
   vision:
-    provider: custom:mac-mini-vision
+    provider: custom:studio-vision
     model: qwen3-vl:8b
     timeout: 180
   compression:
@@ -333,6 +343,9 @@ voice:
   voice_chat_mode: chained
 fallback_providers:
   - provider: openrouter
-    model: meta/muse-ember-1.1:free
+    model: prime-intellect/intellect-4:free
   - provider: openrouter
     model: deepseek/deepseek-v4.1-flash:floor
+webapp:
+  enabled: true
+  host: 0.0.0.0

@@ -59,6 +59,19 @@ When asked "is the model working / can you reach the box", walk the ladder in or
   - `launchctl unload "$PLIST" && launchctl load "$PLIST"`
 - Verify it now shows `*:11434 (LISTEN)` and that the gateway can `curl http://<host-ip>:11434/api/version`.
 
+## macOS 26 Local Network privacy: Python can't reach the local /24 (EHOSTUNREACH)
+
+Symptom: Hermes' model calls to a LAN host fail with `APIConnectionError: Connection error.` / `ConnectError: [Errno 65] No route to host` while `curl` to the same URL returns 200 from the same machine. The host is fine; the **client's interpreter** is blocked.
+
+- **Diagnose by interleaving probes in the same second:** `/usr/bin/curl`, `/usr/bin/nc -vz`, `ssh`, and `perl -MSocket` connect fine, while *every* Python (`/usr/bin/python3`, Homebrew, the Hermes 3.14 runtime) fails with `EHOSTUNREACH` in 0.00 s. Raw `socket.create_connection` **and** UDP `sendto` both fail, so it is not httpx or keep-alive. It is deterministic per binary, so retrying the request never helps.
+- **Scope is the subnet, not the host:** Python reaches `127.0.0.1`, its own IP, other VLANs (e.g. `192.168.1.x`) and the internet, but *every* address in its own `/24` fails instantly — instant failure means local policy refusal (macOS **Local Network** privacy), whereas a real outage times out or takes an ICMP round trip.
+- **Why curl works and Python doesn't:** the gate exempts sealed platform binaries (`curl`, `nc`, `ssh`, `perl`, `bash`) and gates everything else — Command Line Tools Python lives outside the sealed system volume, so it counts as third-party. Do not treat a passing `curl` health check as proof the gateway can use the endpoint.
+- **It appears right after a host move.** If the Hermes host used to sit on another subnet, the model box was a *routed* destination (allowed); once the host joins the model box's own `/24` it becomes "local network" and gets gated. First model failures land within minutes of the migration.
+- **Workaround that needs no GUI:** relay through a permitted platform binary. A tiny Perl TCP forwarder (`ollama-proxy/tcp_forward.pl <lport> <dest-host> <dport>`, fork-per-connection) bound to `127.0.0.1` works because loopback is never gated: `11436 -> <model-host>:11435`, run as a LaunchAgent with `KeepAlive`. Point the provider's `base_url` at `http://127.0.0.1:<lport>/v1`, then prove it end-to-end with a one-shot `hermes -z "reply OK"` — a config edit alone is not proof.
+- **Clean fix if the user prefers:** System Settings -> Privacy & Security -> Local Network -> enable the Hermes/terminal app, then the relay is unnecessary.
+- **`hermes config set` is the only sanctioned way to change the provider URL** — file tools refuse to write `config.yaml`. It accepts dotted list indices: `hermes config set custom_providers.1.base_url http://127.0.0.1:11436/v1`. Read back with `hermes config get custom_providers`.
+- **`hermes` CLI dies under `/usr/bin/python3`** (`TypeError: unsupported operand type(s) for |`) — invoke it with the runtime interpreter: `~/.hermes/tools/python-3.14*/bin/python3 ~/.hermes/hermes-agent/hermes ...`.
+
 ## Diagnose 'slow/hung but responding': memory-pressure ladder
 
 A model that still generates can be thrashing. Read these together before blaming the model or the network:

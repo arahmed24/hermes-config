@@ -12,8 +12,22 @@ The dedicated assistant mailbox (NOT his personal arahmed@gmail.com — that one
 - A "Farewatch" cron posts daily fare-deal alerts (subject like "Flight deal: EWR-GIG ..."). These are *price alerts, not bookings* — never report a farewatch email as a booked flight.
 - Booking confirmations **forwarded from the personal account** ("Fwd: Flight Booking Confirmed: ...") also arrive here — a third source alongside invitations and farewatch. These carry the real booking number, PNRs, and ticket numbers. Google auto-imports their flight/hotel legs into the calendar: before adding anything from such an email, list the calendar over the trip dates (manage-google-calendar-events covers the dedup).
 
-## Access (verified working path)
-Preferred: the himalaya CLI at `/Users/openclaw/tools/himalaya/himalaya` (the bare `himalaya` Homebrew symlink is broken; always use the full path) with config `~/.config/himalaya/config.toml`, account `openclaw`:
+## Access (current host: asifmacstudio, user `arahmed`)
+Binary: `/Users/arahmed/.local/bin/himalaya` (v3.0.0). Config: `~/.config/himalaya/config.toml`, account `openclaw`. Password comes from `~/.hermes/bin/gmail-apppass.sh`, which reads `~/.hermes/secrets/gmail-apppass.txt`.
+
+**Host move (Dec 17 2026).** The old `openclaw` user and `/Users/openclaw` no longer exist. Anything still pointing at `/Users/openclaw/tools/himalaya/himalaya`, `~/.openclaw/secrets/*`, or `~/.config/himalaya` under the old home is dead — use the paths above. Without `~/.hermes/secrets/gmail-apppass.txt` every mail call fails with "gmail app password missing"; the fix is a fresh Google app password dropped in that file (no config edit needed).
+
+**himalaya v3 config schema (v1/v2 configs are rejected with "unknown field `backend`").** Use:
+```toml
+imap.server = "imap.gmail.com"
+imap.sasl.plain.username = "..."
+imap.sasl.plain.password.command = "/path/to/pw-script.sh"
+smtp.server = "smtp://smtp.gmail.com:587"
+smtp.starttls = true
+mailbox.alias.inbox = "INBOX"
+mailbox.alias.sent = "[Gmail]/Sent Mail"
+```
+Full reference on disk: `/Users/arahmed/.local/share/doc/himalaya/config.sample.toml`.
 - List: `himalaya envelope list -m INBOX --page-size 50` (flag `*` = unread)
 - Read: `himalaya message read <id>`
 - `message read <id>` can fail with `FETCH returned no body` on some envelopes (large HTML/multipart); it is not fatal — fall back to the calendar invite content or skip.

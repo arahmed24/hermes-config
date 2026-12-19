@@ -4,7 +4,7 @@
 # print the results. Exists because the foreground terminal timeout (60s) kills
 # long calls, but backgrounded terminal children get reaped at TERMINAL_LIFETIME
 # (300s) while the scrape takes ~7-15 min.
-cd /Users/openclaw/.openclaw/workspace/tools/farewatch || exit 1
+cd /Users/arahmed/.openclaw/workspace/tools/farewatch || exit 1
 LOG=/tmp/fw_scrape.$(date +%s).log
 rm -f "$LOG.done"
 nohup ./venv/bin/python check.py -v --force >"$LOG" 2>&1 &

@@ -9,9 +9,9 @@ import subprocess
 import time
 
 JOB_ID = "9213b3531e24"
-JOBS = "/Users/openclaw/.hermes/cron/jobs.json"
-SCRIPT = "/Users/openclaw/.hermes/scripts/hermes_update_watcher.py"
-LAST_OUTPUT = f"/Users/openclaw/.hermes/cron/output/{JOB_ID}/monitor_last_output.txt"
+JOBS = "/Users/arahmed/.hermes/cron/jobs.json"
+SCRIPT = "/Users/arahmed/.hermes/scripts/hermes_update_watcher.py"
+LAST_OUTPUT = f"/Users/arahmed/.hermes/cron/output/{JOB_ID}/monitor_last_output.txt"
 
 # Two runs must agree (byte-stability gate).
 a = subprocess.run(["python3", SCRIPT], capture_output=True, text=True, timeout=120).stdout
